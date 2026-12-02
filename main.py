@@ -2,35 +2,46 @@
 """The Dinner Table Argument Line: the entry, written to /output/entry.txt.
 
 Entry for make.fun's "The Dinner Table Argument Line" bounty. The program holds a
-small workshop of candidate lines, scores each against the judge's
-brief, and writes the best one to /output/entry.txt, exactly as the
+small workshop of candidate lines, scores each against the judge's brief
+(real unpopular opinion first, then wit, originality, relatability,
+brevity), and writes the best one to /output/entry.txt, exactly as the
 competition's program/v1 harness expects.
 """
 
 import os
 
 # Candidates: (line, why it scores the way it does, sub-scores in the
-# brief's own order).
+# brief's own order: opinion / wit / originality / relatability / brevity).
 CANDIDATES = [
     (
-        "The best part of Thanksgiving is the leftovers, which means the meal itself is just an elaborate pre-heating ritual.",
-        "best: fresh angle nobody else will take, everyone at the table has a stake, sharp turn on 'pre-heating ritual'",
-        (10, 10, 10, 10, 10),
+        "The person who salts their food before tasting it isn't seasoning dinner, they're announcing they never trusted the cook.",
+        "best: attacks a habit everyone at the table has seen, sharp turn on 'announcing they never trusted the cook', cook and guests both have a stake",
+        (10, 10, 9, 10, 9),
     ),
     (
-        "Salt is not a personality, and the cook who seasons 'by feel' is just gambling with everyone's dinner.",
-        "sharp and relatable, but 'season by feel' is a narrower stake than a whole feast",
-        (9, 9, 8, 8, 10),
+        "The cook who says 'I don't follow recipes' isn't creative, they're just making the rest of us eat their experiment.",
+        "sharp and universal, but 'I don't follow recipes' is a familiar boast to attack",
+        (10, 9, 8, 10, 9),
     ),
     (
-        "Cereal is soup, and anyone who eats it for dinner is just too polite to admit breakfast won the argument years ago.",
-        "funny, but cereal-is-soup is a reheated take the brief warns against",
-        (9, 8, 5, 9, 9),
+        "Seconds aren't a compliment to the cook, they're an admission the first helping was too small to feed an actual adult.",
+        "funny reframing everyone recognises, slightly narrower stake than the salt habit",
+        (10, 9, 8, 9, 9),
     ),
     (
-        "Nobody actually likes the turkey; we all just show up for the potatoes and the annual right to complain about the cook.",
-        "relatable, but 'nobody likes turkey' is a familiar move",
-        (9, 7, 6, 9, 8),
+        "Gravy is not a sauce, it's a rescue mission for food that was already overcooked before anyone sat down.",
+        "good turn on 'rescue mission', but it attacks the dish more than a habit the table argues over",
+        (9, 8, 8, 8, 9),
+    ),
+    (
+        "Nobody actually enjoys the toast before dinner; we all just raise our glasses and wait for permission to eat.",
+        "relatable, but a toast is a moment, not a food opinion the table can fight about",
+        (9, 8, 7, 9, 8),
+    ),
+    (
+        "Butter belongs in the mashed potatoes, not on the table, because passing it around is just a ceremony for people afraid to ask.",
+        "amusing, but the ceremony angle is softer and the opinion itself is mild",
+        (9, 7, 7, 8, 8),
     ),
 ]
 
